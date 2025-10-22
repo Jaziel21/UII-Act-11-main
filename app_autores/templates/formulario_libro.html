@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ titulo }} | Mi Librería{% endblock %}
+
+{% block contenido %}
+<h2>{{ titulo }}</h2>
+<p>Autor: **{{ autor.nombre }} {{ autor.apellido }}**</p>
+<form method="post" class="form-styled">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{% url 'app_autores:detalle_autor' autor.id %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

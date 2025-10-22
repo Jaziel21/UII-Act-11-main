@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Autor | Mi Librería{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres borrar a "{{ autor.nombre }} {{ autor.apellido }}"?</h2>
+<p>Todos sus libros también serán eliminados. Esta acción no se puede deshacer.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Borrar Autor</button>
+        <a href="{% url 'app_autores:detalle_autor' autor.id %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

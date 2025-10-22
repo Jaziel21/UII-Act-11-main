@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ autor.nombre }} {{ autor.apellido }} | Mi Librería{% endblock %}
+
+{% block contenido %}
+<article class="item-detail">
+    <div class="item-banner">
+        {% if autor.foto_autor %}
+            <img src="{{ autor.foto_autor.url }}" alt="Foto de {{ autor.nombre }} {{ autor.apellido }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">👤</div>
+        {% endif %}
+        <div class="item-info">
+            <h1>{{ autor.nombre }} {{ autor.apellido }}</h1>
+            <h3>Nacionalidad: {{ autor.nacionalidad|default:"Desconocida" }}</h3>
+            {% if autor.fecha_nacimiento %}
+                <p>Fecha de Nacimiento: {{ autor.fecha_nacimiento|date:"d M Y" }}</p>
+            {% endif %}
+            {% if autor.pagina_web %}
+                <p>Página Web: <a href="{{ autor.pagina_web }}" target="_blank">{{ autor.pagina_web }}</a></p>
+            {% endif %}
+            {% if autor.bibliografia %}
+                <p><strong>Biografía:</strong> {{ autor.bibliografia|linebreaksbr }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_autores:editar_autor' autor.id %}" class="btn btn-secondary">✏️ Editar Autor</a>
+        <a href="{% url 'app_autores:borrar_autor' autor.id %}" class="btn btn-danger">🗑️ Borrar Autor</a>
+        <a href="{% url 'app_autores:crear_libro' autor.id %}" class="btn btn-primary">➕ Añadir Libro</a>
+    </div>
+
+    <section class="related-items-section">
+        <h2>Libros de {{ autor.nombre }} {{ autor.apellido }}</h2>
+        {% if libros_del_autor %}
+        <ul class="item-list">
+            {% for libro in libros_del_autor %}
+            <li class="list-item-with-actions">
+                <span>"{{ libro.titulo }}" ({{ libro.anio_publicacion|default:"Año Desconocido" }}) - {{ libro.genero|default:"Sin Género" }}</span>
+                <div>
+                    <a href="{% url 'app_autores:editar_libro' libro.id %}" class="btn btn-small btn-secondary">Editar</a>
+                    <a href="{% url 'app_autores:borrar_libro' libro.id %}" class="btn btn-small btn-danger">Borrar</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este autor no tiene libros registrados.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

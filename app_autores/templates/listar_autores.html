@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block titulo %}Autores | Mi Librería{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Autores Registrados</h2>
+    <a href="{% url 'app_autores:crear_autor' %}" class="btn btn-primary">+ Agregar Autor</a>
+</div>
+
+<ul class="item-grid">
+    {% for autor in autores %}
+    <li class="item-card">
+        <a href="{% url 'app_autores:detalle_autor' autor.id %}">
+            {% if autor.foto_autor %}
+                <img src="{{ autor.foto_autor.url }}" alt="Foto de {{ autor.nombre }} {{ autor.apellido }}" class="item-img">
+            {% else %}
+                <div class="item-placeholder">👤</div>
+            {% endif %}
+            <h3>{{ autor.nombre }} {{ autor.apellido }}</h3>
+            <p class="item-nationality">{{ autor.nacionalidad|default:"Desconocida" }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-items">No hay autores registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
